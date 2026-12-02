@@ -102,6 +102,35 @@ body {
   if (window.visualViewport) { window.visualViewport.addEventListener('resize', function(){ setTimeout(upp, 50); }); }
   window.addEventListener('orientationchange', function(){ setTimeout(upp, 300); });
 })();
+/* ptg-ljud: v137 (Calis fynd 51, ljudet forsvann en stund pa iPhone med horlurar) - Safari pausar sidans ljud
+   vid ett avbrott (horlurar som byter anslutning, notis, samtal, appbyte). Ljudet slas pa igen sa fort det gar:
+   nar tillstandet andras, nar sidan syns igen och vid varje tryck. */
+(function(){
+  var Orig = window.AudioContext || window.webkitAudioContext;
+  if (!Orig) { return; }
+  var alla = [];
+  window.ptgLjud = alla;
+  function igen(){
+    for (var i = 0; i < alla.length; i++) {
+      var c = alla[i];
+      if (c.state !== 'running' && c.state !== 'closed') { try { var p = c.resume(); if (p && p.catch) { p.catch(function(){}); } } catch (e) {} }
+    }
+  }
+  function Ny(a){
+    var c = (a === undefined) ? new Orig() : new Orig(a);
+    alla.push(c);
+    c.addEventListener('statechange', function(){ if (!document.hidden) { setTimeout(igen, 150); } });
+    return c;
+  }
+  Ny.prototype = Orig.prototype;
+  window.AudioContext = Ny;
+  if (window.webkitAudioContext) { window.webkitAudioContext = Ny; }
+  ['touchend', 'pointerup', 'click', 'keydown'].forEach(function(h){ document.addEventListener(h, igen, {capture: true, passive: true}); });
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) { igen(); setTimeout(igen, 300); } });
+  window.addEventListener('pageshow', igen);
+  window.addEventListener('focus', igen);
+  if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) { navigator.mediaDevices.addEventListener('devicechange', function(){ setTimeout(igen, 300); }); }
+})();
 /* ptgDela: fyndknappen delar bilden med telefonens dela-meny (Web Share API), annars laddas den ned */
 window.ptgDelaStatus = '';
 window.ptgDela = function(b64, namn, text){
@@ -139,7 +168,7 @@ window.ptgDela = function(b64, namn, text){
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":11407676,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":11367440,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
