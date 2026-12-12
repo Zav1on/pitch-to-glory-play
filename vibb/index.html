@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Vibrationsprov</title>
+<style>
+  body { margin: 0; font-family: -apple-system, system-ui, sans-serif; background: #1d6b3a; color: #fff;
+         -webkit-user-select: none; user-select: none; }
+  main { max-width: 480px; margin: 0 auto; padding: 18px; }
+  h1 { font-size: 22px; margin: 6px 0 4px; }
+  p { margin: 4px 0 14px; opacity: .85; font-size: 15px; }
+  .rad { display: flex; align-items: center; gap: 14px; background: rgba(0,0,0,.22); border-radius: 18px;
+         padding: 14px; margin: 12px 0; }
+  .nr { font-size: 34px; font-weight: 800; width: 44px; text-align: center; }
+  .knapp { position: relative; flex: 1; height: 74px; border-radius: 16px; border: 0; background: #ffd23f;
+           color: #222; font-size: 20px; font-weight: 700; touch-action: manipulation; }
+  .knapp:active { transform: scale(.96); }
+  .text { flex: 1; font-size: 17px; }
+  input[switch] { transform: scale(1.8); margin-right: 18px; }
+  .info { font-size: 12px; opacity: .6; margin-top: 18px; word-break: break-all; }
+  .ok { outline: 4px solid #fff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Vibrationsprov 📳</h1>
+  <p>Tryck på 1–5 en gång var. Säg vilka siffror som surrade i handen.</p>
+
+  <!-- 1: telefonens egen strömbrytare, ett riktigt tryck på den (grundprovet) -->
+  <div class="rad">
+    <div class="nr">1</div>
+    <div class="text">Dra eller tryck på reglaget</div>
+    <input type="checkbox" switch id="s1">
+  </div>
+
+  <!-- 2: osynligt reglage som täcker knappen, trycket landar på reglaget (ios-haptics 3.3) -->
+  <div class="rad">
+    <div class="nr">2</div>
+    <button class="knapp" id="k2">Tryck</button>
+  </div>
+
+  <!-- 3: koden klickar reglaget i samma stund som trycket -->
+  <div class="rad">
+    <div class="nr">3</div>
+    <button class="knapp" id="k3">Tryck</button>
+  </div>
+
+  <!-- 4: koden klickar reglaget en bildruta efter trycket (som spelmotorn gör) -->
+  <div class="rad">
+    <div class="nr">4</div>
+    <button class="knapp" id="k4">Tryck</button>
+  </div>
+
+  <!-- 5: inget tryck alls: tre klick med en sekunds mellanrum (som mynt som landar) -->
+  <div class="rad">
+    <div class="nr">5</div>
+    <button class="knapp" id="k5">Tryck, vänta 3 s</button>
+  </div>
+
+  <div class="info" id="info"></div>
+</main>
+<script>
+  // Uppdrag 118: kan spelet vibrera på iPhone i Safari? navigator.vibrate finns inte där, enda kända vägen
+  // är reglaget <input type="checkbox" switch> (Safari 17.4+), som surrar när det slås om.
+  function reglage() {
+    const l = document.createElement('label');
+    l.setAttribute('aria-hidden', 'true');
+    l.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;';
+    const i = document.createElement('input');
+    i.type = 'checkbox';
+    i.setAttribute('switch', '');
+    l.appendChild(i);
+    document.body.appendChild(l);
+    return l;
+  }
+  const dold = reglage();
+  function surra() { dold.click(); }
+  function markera(el) { el.classList.add('ok'); setTimeout(() => el.classList.remove('ok'), 400); }
+
+  // 2: täckande etikett med ett dolt reglage, så att fingret själv slår om det
+  (function () {
+    const k = document.getElementById('k2');
+    const l = document.createElement('label');
+    l.style.cssText = 'position:absolute;inset:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;';
+    const i = document.createElement('input');
+    i.type = 'checkbox';
+    i.setAttribute('switch', '');
+    i.style.cssText = 'position:absolute;width:1px;height:1px;margin:0;visibility:hidden;';
+    i.addEventListener('click', e => e.stopPropagation());
+    l.appendChild(i);
+    k.appendChild(l);
+    k.addEventListener('click', () => markera(k));
+  })();
+
+  document.getElementById('k3').addEventListener('click', e => { surra(); markera(e.currentTarget); });
+  document.getElementById('k4').addEventListener('click', e => {
+    const k = e.currentTarget;
+    requestAnimationFrame(() => requestAnimationFrame(() => { surra(); markera(k); }));
+  });
+  document.getElementById('k5').addEventListener('click', e => {
+    const k = e.currentTarget;
+    [1000, 2000, 3000].forEach(ms => setTimeout(() => { surra(); markera(k); }, ms));
+  });
+
+  const ua = navigator.userAgent;
+  const v = (ua.match(/Version\/([\d.]+)/) || [])[1] || '?';
+  document.getElementById('info').textContent =
+    'Safari ' + v + ' · navigator.vibrate: ' + ('vibrate' in navigator ? 'finns' : 'saknas') + ' · ' + ua;
+</script>
+</body>
+</html>
