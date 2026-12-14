@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en-us">
   <head>
-    <script>(function(){var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var alla=[];function N(o){var c=new A(o);alla.push(c);return c}N.prototype=A.prototype;window.AudioContext=N;if(window.webkitAudioContext)window.webkitAudioContext=N;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}function vack(){alla.forEach(function(c){try{if(c.state!=='running')c.resume();var b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}})}['touchend','click','keydown','pointerup'].forEach(function(t){window.addEventListener(t,vack,true)});window.provLjud=function(){return alla.map(function(c){return c.state})}})();</script>
+    <script>(function(){var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var alla=[];function N(o){var c=new A(o);alla.push(c);return c}N.prototype=A.prototype;window.AudioContext=N;if(window.webkitAudioContext)window.webkitAudioContext=N;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}function vack(){alla.forEach(function(c){try{if(c.state!=='running')c.resume();var b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}})}['touchend','click','keydown','pointerup'].forEach(function(t){window.addEventListener(t,vack,true)});window.provLjudCtx=alla;window.provLjud=function(){return alla.map(function(c){return c.state})}})();</script>
     <script>try{delete WebAssembly.promising;delete WebAssembly.Suspending;}catch(e){}</script>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Unity Web Player | Pitch to Glory prov</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
+      <script>(function(){var n=0,P=AudioBufferSourceNode.prototype,s=P.start;P.start=function(){n++;return s.apply(this,arguments)};window.addEventListener('load',function(){var r=document.createElement('div');r.style.cssText='position:fixed;left:6px;top:6px;z-index:99;font:14px -apple-system,sans-serif;background:rgba(0,0,0,.6);color:#fff;padding:6px 8px;border-radius:8px';var k=document.createElement('button');k.textContent='🔊';k.style.cssText='position:fixed;right:8px;top:6px;z-index:99;font-size:28px;padding:4px 10px;border-radius:10px;border:0';k.addEventListener('click',function(){var c=(window.provLjudCtx||[])[0];if(!c)return;c.resume();var o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.value=0.3;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+0.3)});document.body.appendChild(r);document.body.appendChild(k);setInterval(function(){var l=window.provLjud?window.provLjud().join(','):'-';var se=navigator.audioSession?navigator.audioSession.type:'ingen';r.textContent='ljud: '+l+' · pling '+n+' · session '+se},300)})})();</script>
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
