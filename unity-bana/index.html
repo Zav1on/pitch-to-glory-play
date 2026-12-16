@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Pitch to Glory</title>
+<script>
+// Safari i iOS 26 har JSPI, och Unity 6.7 ger då felrutan "SuspendError" vid första touchen (Calis prov 14 dec)
+try { delete WebAssembly.promising; delete WebAssembly.Suspending; } catch (e) {}
+// Ljudet: Safari släpper fram det först efter ett tryck på en riktig knapp (Calis prov 14 dec). Startknappen väcker det.
+(function () {
+  var A = window.AudioContext || window.webkitAudioContext; if (!A) return; var alla = [];
+  function N(o) { var c = new A(o); alla.push(c); return c; } N.prototype = A.prototype;
+  window.AudioContext = N; if (window.webkitAudioContext) window.webkitAudioContext = N;
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  window.klubbenVack = function () {
+    alla.forEach(function (c) { try {
+      c.resume(); var o = c.createOscillator(), g = c.createGain();
+      o.frequency.value = 660; g.gain.setValueAtTime(0.06, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.12);
+      o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.13);
+    } catch (e) {} });
+  };
+  window.klubbenLjud = function () { return alla.map(function (c) { return c.state; }).join(','); };
+})();
+// Drag som Safari tog över (svep från nederkanten). Siffran visas i provets panel.
+window.klubbenAvbrutna = 0;
+window.addEventListener('touchcancel', function () { window.klubbenAvbrutna++; }, true);
+</script>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #66944d; overscroll-behavior: none; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  #spel { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+  #kant { position: fixed; visibility: hidden; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+  #start { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 28px; background: #66944d; }
+  #knapp { width: 132px; height: 132px; border-radius: 50%; border: 0; background: #fff; color: #2f7a3d; font-size: 60px; line-height: 132px; padding: 0 0 0 10px; display: none; }
+  #stapel { width: 200px; height: 14px; border-radius: 7px; background: rgba(255,255,255,.35); overflow: hidden; }
+  #fyll { width: 0; height: 100%; background: #fff; border-radius: 7px; }
+</style>
+</head>
+<body>
+<canvas id="spel" tabindex="-1"></canvas>
+<div id="kant"></div>
+<div id="start"><button id="knapp" aria-label="Starta">&#9654;</button><div id="stapel"><div id="fyll"></div></div></div>
+<script>
+  var kant = getComputedStyle(document.getElementById('kant'));
+  window.klubbenKant = function (sida) { return (parseFloat(sida === 0 ? kant.paddingTop : kant.paddingBottom) || 0) / window.innerHeight; };
+  var s = document.createElement('script');
+  s.src = 'Build/Webb.loader.js';
+  s.onload = function () {
+    createUnityInstance(document.getElementById('spel'), {
+      dataUrl: 'Build/Webb.data.unityweb', frameworkUrl: 'Build/Webb.framework.js.unityweb',
+      codeUrl: 'Build/Webb.wasm.unityweb',
+      streamingAssetsUrl: 'StreamingAssets', companyName: "Pitch to Glory", productName: "Pitch to Glory", productVersion: "0.1.0",
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+    }, function (p) { document.getElementById('fyll').style.width = (p * 100) + '%'; }).then(function () {
+      var k = document.getElementById('knapp'); document.getElementById('stapel').style.display = 'none'; k.style.display = 'block';
+      k.addEventListener('click', function () { window.klubbenVack && window.klubbenVack(); document.getElementById('start').style.display = 'none'; });
+      if (/[?&]bot=1/.test(location.search)) document.getElementById('start').style.display = 'none';
+    }).catch(function (e) { document.getElementById('start').textContent = e; });
+  };
+  document.body.appendChild(s);
+</script>
+</body>
+</html>
