@@ -45,11 +45,12 @@ window.addEventListener('touchcancel', function () { window.klubbenAvbrutna++; }
   var kant = getComputedStyle(document.getElementById('kant'));
   window.klubbenKant = function (sida) { return (parseFloat(sida === 0 ? kant.paddingTop : kant.paddingBottom) || 0) / window.innerHeight; };
   var s = document.createElement('script');
-  s.src = 'Build/52f7d6ed7881a40cdab76dd1500c5a31.loader.js';
+  s.src = 'Build/019484b37f3a43e38018ae8fc8c28251.loader.js';
   s.onload = function () {
     createUnityInstance(document.getElementById('spel'), {
-      dataUrl: 'Build/247637d6ee11918f65feb4e345d2278b.data.unityweb', frameworkUrl: 'Build/c8d461712894572ca0a994207b0ca345.framework.js.unityweb',
-      codeUrl: 'Build/b87c1a054d7302ec1428aaea0354a48b.wasm.unityweb',
+      dataUrl: 'Build/9c23fa90ceed93836e05da1a15525442.data.unityweb', frameworkUrl: 'Build/42e5de9690060465ad082970bd047440.framework.js.unityweb',
+      codeUrl: 'Build/bdc8a893d08ab6f97de629e221e57975.wasm.unityweb',
+      autoSyncPersistentDataPath: true,   // sparfilen når webbläsarens lager utan egen kod
       streamingAssetsUrl: 'StreamingAssets', companyName: "Pitch to Glory", productName: "Pitch to Glory", productVersion: "0.1.0",
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
     }, function (p) { document.getElementById('fyll').style.width = (p * 100) + '%'; }).then(function () {
