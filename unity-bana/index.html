@@ -45,15 +45,18 @@ window.addEventListener('touchcancel', function () { window.klubbenAvbrutna++; }
   var kant = getComputedStyle(document.getElementById('kant'));
   window.klubbenKant = function (sida) { return (parseFloat(sida === 0 ? kant.paddingTop : kant.paddingBottom) || 0) / window.innerHeight; };
   var s = document.createElement('script');
-  s.src = 'Build/0b02845fc728aac7e7ce53749a7d29e7.loader.js';
+  s.src = 'Build/4295515e6ce6f1b83668508f591bcd8c.loader.js';
   s.onload = function () {
     createUnityInstance(document.getElementById('spel'), {
-      dataUrl: 'Build/3e8a94b999a8fa4a08f8ce21c3c985f7.data.unityweb', frameworkUrl: 'Build/42e5de9690060465ad082970bd047440.framework.js.unityweb',
-      codeUrl: 'Build/c894acadbdd9ab7476ed08b4eabc4543.wasm.unityweb',
+      dataUrl: 'Build/84446c3f61d1282ce86ab0bf15786b83.data.unityweb', frameworkUrl: 'Build/42e5de9690060465ad082970bd047440.framework.js.unityweb',
+      codeUrl: 'Build/5b90a2f240066fa83529dfd5b27b8ce8.wasm.unityweb',
       autoSyncPersistentDataPath: true,   // sparfilen når webbläsarens lager utan egen kod
-      streamingAssetsUrl: 'StreamingAssets', companyName: "Pitch to Glory", productName: "Pitch to Glory", productVersion: "0.1.2606",
+      streamingAssetsUrl: 'StreamingAssets', companyName: "Pitch to Glory", productName: "Pitch to Glory", productVersion: "0.1.2623",
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
-    }, function (p) { document.getElementById('fyll').style.width = (p * 100) + '%'; }).then(function () {
+    }, function (p) { document.getElementById('fyll').style.width = (p * 100) + '%'; }).then(function (spelet) {
+      // Fliken göms (appbyte i telefonen): spara direkt. Webbläsaren kan ladda om sidan när man kommer tillbaka, och Unitys egen paus når inte hit (Calis fynd 29 dec)
+      var spara = function () { if (document.visibilityState === 'hidden') { try { spelet.SendMessage('Provbana', 'SparaNu'); } catch (e) {} } };
+      document.addEventListener('visibilitychange', spara); window.addEventListener('pagehide', spara);
       var k = document.getElementById('knapp'); document.getElementById('stapel').style.display = 'none'; k.style.display = 'block';
       k.addEventListener('click', function () { window.klubbenVack && window.klubbenVack(); document.getElementById('start').style.display = 'none'; });
       if (/[?&]bot=1/.test(location.search)) document.getElementById('start').style.display = 'none';
