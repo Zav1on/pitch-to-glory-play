@@ -45,13 +45,13 @@ window.addEventListener('touchcancel', function () { window.klubbenAvbrutna++; }
   var kant = getComputedStyle(document.getElementById('kant'));
   window.klubbenKant = function (sida) { return (parseFloat(sida === 0 ? kant.paddingTop : kant.paddingBottom) || 0) / window.innerHeight; };
   var s = document.createElement('script');
-  s.src = 'Build/f0c5cf256a2b62ff5676d220ce12ba48.loader.js';
+  s.src = 'Build/0b02845fc728aac7e7ce53749a7d29e7.loader.js';
   s.onload = function () {
     createUnityInstance(document.getElementById('spel'), {
-      dataUrl: 'Build/4c06de34e813f1320eac87aaed957953.data.unityweb', frameworkUrl: 'Build/42e5de9690060465ad082970bd047440.framework.js.unityweb',
-      codeUrl: 'Build/f81ddb4ba84a72e6ceeba6b88fcd888c.wasm.unityweb',
+      dataUrl: 'Build/3e8a94b999a8fa4a08f8ce21c3c985f7.data.unityweb', frameworkUrl: 'Build/42e5de9690060465ad082970bd047440.framework.js.unityweb',
+      codeUrl: 'Build/c894acadbdd9ab7476ed08b4eabc4543.wasm.unityweb',
       autoSyncPersistentDataPath: true,   // sparfilen når webbläsarens lager utan egen kod
-      streamingAssetsUrl: 'StreamingAssets', companyName: "Pitch to Glory", productName: "Pitch to Glory", productVersion: "0.1.2599",
+      streamingAssetsUrl: 'StreamingAssets', companyName: "Pitch to Glory", productName: "Pitch to Glory", productVersion: "0.1.2606",
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
     }, function (p) { document.getElementById('fyll').style.width = (p * 100) + '%'; }).then(function () {
       var k = document.getElementById('knapp'); document.getElementById('stapel').style.display = 'none'; k.style.display = 'block';
