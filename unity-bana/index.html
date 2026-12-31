@@ -45,20 +45,20 @@ window.addEventListener('touchcancel', function () { window.klubbenAvbrutna++; }
   var kant = getComputedStyle(document.getElementById('kant'));
   window.klubbenKant = function (sida) { return (parseFloat(sida === 0 ? kant.paddingTop : kant.paddingBottom) || 0) / window.innerHeight; };
   var s = document.createElement('script');
-  s.src = 'Build/2209b65b0bf2cd86b30d64c064327a1e.loader.js';
+  s.src = 'Build/55bac823e16f7ed51f40ec0e22598a14.loader.js';
   s.onload = function () {
     createUnityInstance(document.getElementById('spel'), {
-      dataUrl: 'Build/bec5ed6900880846b52c6fa4d403f14e.data.unityweb', frameworkUrl: 'Build/42e5de9690060465ad082970bd047440.framework.js.unityweb',
-      codeUrl: 'Build/9050c1320b2da5dd9e9df21fd03ce895.wasm.unityweb',
+      dataUrl: 'Build/405202db1d4abb456064abea60ce6065.data.unityweb', frameworkUrl: 'Build/42e5de9690060465ad082970bd047440.framework.js.unityweb',
+      codeUrl: 'Build/80b6caafb135e23674d45d98e97d6ef9.wasm.unityweb',
       autoSyncPersistentDataPath: true,   // sparfilen når webbläsarens lager utan egen kod
-      streamingAssetsUrl: 'StreamingAssets', companyName: "Pitch to Glory", productName: "Pitch to Glory", productVersion: "0.1.2872",
+      streamingAssetsUrl: 'StreamingAssets', companyName: "Pitch to Glory", productName: "Pitch to Glory", productVersion: "0.1.2962",
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
     }, function (p) { document.getElementById('fyll').style.width = (p * 100) + '%'; }).then(function (spelet) {
       // Fliken göms (appbyte i telefonen): spara direkt. Webbläsaren kan ladda om sidan när man kommer tillbaka, och Unitys egen paus når inte hit (Calis fynd 29 dec)
       var spara = function () { if (document.visibilityState === 'hidden') { try { spelet.SendMessage('Provbana', 'SparaNu'); } catch (e) {} } };
       document.addEventListener('visibilitychange', spara); window.addEventListener('pagehide', spara);
       var k = document.getElementById('knapp'); document.getElementById('stapel').style.display = 'none'; k.style.display = 'block';
-      k.addEventListener('click', function () { window.klubbenVack && window.klubbenVack(); document.getElementById('start').style.display = 'none'; });
+      k.addEventListener('click', function () { window.klubbenVack && window.klubbenVack(); document.getElementById('start').style.display = 'none'; try { spelet.SendMessage('Provbana', 'FototSyns'); } catch (e) {} });
       if (/[?&]bot=1/.test(location.search)) document.getElementById('start').style.display = 'none';
     }).catch(function (e) { document.getElementById('start').textContent = e; });
   };
