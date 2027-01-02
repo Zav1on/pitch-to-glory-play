@@ -45,13 +45,13 @@ window.addEventListener('touchcancel', function () { window.klubbenAvbrutna++; }
   var kant = getComputedStyle(document.getElementById('kant'));
   window.klubbenKant = function (sida) { return (parseFloat(sida === 0 ? kant.paddingTop : kant.paddingBottom) || 0) / window.innerHeight; };
   var s = document.createElement('script');
-  s.src = 'Build/55bac823e16f7ed51f40ec0e22598a14.loader.js';
+  s.src = 'Build/dcd9e9f876dd8be2ef8208dbaccd7d40.loader.js';
   s.onload = function () {
     createUnityInstance(document.getElementById('spel'), {
-      dataUrl: 'Build/405202db1d4abb456064abea60ce6065.data.unityweb', frameworkUrl: 'Build/42e5de9690060465ad082970bd047440.framework.js.unityweb',
-      codeUrl: 'Build/80b6caafb135e23674d45d98e97d6ef9.wasm.unityweb',
+      dataUrl: 'Build/ce853d83348fb4274310311620d6fd8d.data.unityweb', frameworkUrl: 'Build/42e5de9690060465ad082970bd047440.framework.js.unityweb',
+      codeUrl: 'Build/ee758588c5d981cf1de0b57621663ed9.wasm.unityweb',
       autoSyncPersistentDataPath: true,   // sparfilen når webbläsarens lager utan egen kod
-      streamingAssetsUrl: 'StreamingAssets', companyName: "Pitch to Glory", productName: "Pitch to Glory", productVersion: "0.1.2962",
+      streamingAssetsUrl: 'StreamingAssets', companyName: "Pitch to Glory", productName: "Pitch to Glory", productVersion: "0.1.3169",
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
     }, function (p) { document.getElementById('fyll').style.width = (p * 100) + '%'; }).then(function (spelet) {
       // Fliken göms (appbyte i telefonen): spara direkt. Webbläsaren kan ladda om sidan när man kommer tillbaka, och Unitys egen paus når inte hit (Calis fynd 29 dec)
